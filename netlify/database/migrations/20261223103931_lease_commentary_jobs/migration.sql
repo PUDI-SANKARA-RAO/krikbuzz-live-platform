@@ -1,0 +1,1 @@
+ALTER TABLE "balls" ADD COLUMN "commentary_lease" timestamp with time zone;

@@ -1,0 +1,3 @@
+# Architecture
+
+The static React app uses a same-origin JSON API and opens a native WebSocket on match pages. Netlify Server routes API requests through Express and owns socket upgrades. A single dispatcher per local match room fans out ordered database deliveries to its sockets. PostgreSQL owns scoring, fan records, replay, and simulation timing. Redis is an optional cross-instance notification and rate-limiting layer. Gemini receives structured data and returns a moderation decision or a choice among grounded outputs. See the [technical walkthrough](walkthrough.md) for the code paths and concurrency boundaries.
